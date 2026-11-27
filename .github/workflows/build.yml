@@ -22,22 +22,23 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
 
       - name: Extract source ZIP
         run: |
           mkdir source
-          unzip -q *.zip -d source
+          unzip -q Android-AutoScreenshot-cloud-build.zip -d source
 
       - name: Build APK
         run: |
           cd source/Android-AutoScreenshot-1.0
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: AutoScreenshot-APK
           path: source/Android-AutoScreenshot-1.0/app/build/outputs/apk/debug/*.apk
-          
